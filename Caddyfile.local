@@ -1,0 +1,32 @@
+# Optional local preview (site + engine on one origin).
+{
+	auto_https off
+}
+
+:8080 {
+	handle_path /engine/* {
+		root * /Users/jchnxu/hacking/freecad-online/engine
+		file_server
+	}
+
+	@big path /FreeCAD.wasm /FreeCAD.data /gmsh.wasm
+	handle @big {
+		root * /Users/jchnxu/hacking/freecad-online/engine
+		file_server
+	}
+
+	handle {
+		root * /Users/jchnxu/hacking/freecad-online/site
+		file_server
+	}
+
+	header {
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Embedder-Policy "require-corp"
+		Cross-Origin-Resource-Policy "cross-origin"
+		X-Content-Type-Options "nosniff"
+	}
+
+	@wasm path *.wasm
+	header @wasm Content-Type application/wasm
+}

@@ -1,0 +1,33 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: cross-origin
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/*.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable
+
+/FreeCAD.data
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=31536000, immutable
+
+/FreeCAD.data.gz
+  Content-Type: application/octet-stream
+  Content-Encoding: gzip
+  Cache-Control: public, max-age=31536000, immutable, no-transform
+  Vary: Accept-Encoding
+
+/FreeCAD.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/gmsh.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/ccx.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/ccx.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable

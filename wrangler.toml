@@ -1,0 +1,7 @@
+name = "freecad-online"
+compatibility_date = "2025-11-01"
+pages_build_output_dir = "site"
+
+[[r2_buckets]]
+binding = "ENGINE"
+bucket_name = "freecad-online-engine"

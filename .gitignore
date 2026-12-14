@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+*.log
+*.part
+engine/*.wasm
+engine/*.data
+engine/*.data.gz
+freecad-web-*/
+.DS_Store
+site/_nginx.conf.ref
