@@ -2,29 +2,15 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
-# Cross-origin isolation only where SharedArrayBuffer / the engine needs it.
-# Landing (/) stays free of COEP so fonts and future embeds are not blocked.
-/freecad-gui.html
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-  Cross-Origin-Resource-Policy: cross-origin
-
+# Cross-origin isolation only for the editor. Landing (/) stays free of COEP
+# so fonts and future embeds are not blocked. Cloudflare Pages serves app.html
+# as /app (pretty URL); cover both the pretty path and the .html form.
 /app
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: cross-origin
 
-/app/
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-  Cross-Origin-Resource-Policy: cross-origin
-
-/editor
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-  Cross-Origin-Resource-Policy: cross-origin
-
-/editor/
+/app.html
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: cross-origin

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
-// Prefetch FreeCAD engine blobs into Cache Storage so /freecad-gui.html boots from disk.
-// Must stay aligned with freecad-gui.html __engineFetch (same cache name, URLs, gunzip).
+// Prefetch FreeCAD engine blobs into Cache Storage so /app boots from disk.
+// Must stay aligned with app.html __engineFetch (same cache name, URLs, gunzip).
 (function (global) {
   'use strict';
 
   var ENGINE_CACHE = 'fcweb-engine';
-  // Keep in sync with freecad-gui.html DATA_URL / WASM_URL (same strings → same Cache keys).
+  // Keep in sync with app.html DATA_URL / WASM_URL (same strings → same Cache keys).
   var WASM_URL = 'FreeCAD.wasm';
   var DATA_URL = 'FreeCAD.data.gz?v=582212a415f6';
   var JS_URL = 'FreeCAD.js';
@@ -102,7 +102,7 @@
   }
 
   // Editor keys relative URLs; Cache Storage match is exact. Populate both absolute
-  // and relative keys so freecad-gui.html hits regardless of how it looks up.
+  // and relative keys so /app hits regardless of how it looks up.
   async function mirrorKey(fromUrl, toUrl) {
     if (fromUrl === toUrl) return;
     var c = await openCache();
@@ -143,7 +143,7 @@
 
         var wasmGot = 0;
         var dataGot = 0;
-        // Nominal decoded sizes — progress bar only (same idea as freecad-gui.html).
+        // Nominal decoded sizes — progress bar only (same idea as app.html).
         var NOMINAL = { wasm: 185 * 1048576, data: 293 * 1048576 };
 
         function report(fromCache) {

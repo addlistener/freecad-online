@@ -1,7 +1,7 @@
 # Addon Manager overlay
 
 Python modules served by nginx from `/am/` and fetched at runtime by
-`freecad-gui.html`, which writes them into `/fcweb-am` and imports `fcweb_am_boot`.
+`app.html`, which writes them into `/fcweb-am` and imports `fcweb_am_boot`.
 
 | file | what it is |
 |---|---|

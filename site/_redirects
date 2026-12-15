@@ -1,6 +1,3 @@
-# Pretty editor URLs. Trailing slash → bare path first so emscripten's PACKAGE_PATH
-# (derived from location.pathname) stays at the site root, not /app/.
-/app/         /app               301
-/editor/      /editor            301
-/app          /freecad-gui.html  200
-/editor       /freecad-gui.html  200
+# Single editor URL: /app (from app.html).
+# Trailing slash → bare path so emscripten's PACKAGE_PATH stays at site root.
+/app/  /app  301
