@@ -19,7 +19,7 @@ export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
         className="relative mx-auto w-[min(1120px,calc(100%-2*clamp(1.15rem,3.5vw,2rem)))]"
       >
         <div className="mb-7 max-w-[38rem] md:mb-11">
-          <h1 className="mb-3.5 animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.08s_forwards] font-[family-name:var(--font-display)] text-[clamp(2.35rem,10.5vw,3rem)] font-bold leading-[0.95] tracking-[-0.045em] text-[var(--color-fg)] opacity-0 motion-reduce:opacity-100 motion-reduce:transform-none md:text-[clamp(2.75rem,8vw,4.75rem)]">
+          <h1 className="mb-3.5 animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.08s_forwards] font-[family-name:var(--font-display)] text-[clamp(2.35rem,10.5vw,3rem)] font-bold leading-[0.95] tracking-[-0.045em] text-[var(--color-fg)] opacity-0 [text-shadow:1.5px_1.5px_0_rgba(0,0,0,0.3)] motion-reduce:opacity-100 motion-reduce:transform-none md:text-[clamp(2.75rem,8vw,4.75rem)]">
             FreeCAD online.
           </h1>
           <p className="mb-6 max-w-[34rem] animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.2s_forwards] text-[1.02rem] leading-[1.45] text-[var(--color-muted)] opacity-0 motion-reduce:opacity-100 motion-reduce:transform-none md:text-[clamp(1.05rem,2.2vw,1.25rem)]">

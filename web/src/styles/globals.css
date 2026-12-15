@@ -92,6 +92,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Replicate-style selection: near-black highlight, near-white text */
+::selection {
+  background-color: #202020;
+  color: #fcfcfc;
+}
+
 /* Keep link defaults in @layer base so Tailwind utilities (text-white, etc.) win. */
 @layer base {
   a {
