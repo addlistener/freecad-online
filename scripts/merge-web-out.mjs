@@ -32,12 +32,27 @@ if (fs.existsSync(nextSrc)) {
   fs.cpSync(nextSrc, nextDst, { recursive: true });
 }
 
-// Optional Next export leftovers (404.html, etc.) — copy if present, never delete extras in site/
-for (const name of ["404.html", "404", "favicon.ico"]) {
+// Next export leftovers + static icons from web/public — copy if present,
+// never delete extras already in site/ (app.html, wasm, manifest, etc.).
+const extras = [
+  "404.html",
+  "404",
+  "favicon.ico",
+  "favicon.svg",
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
+  "logo-mark.svg",
+  "hero-screenshot.png",
+];
+const copied = [];
+for (const name of extras) {
   const from = path.join(outDir, name);
   if (!fs.existsSync(from)) continue;
-  const to = path.join(siteDir, name);
-  fs.cpSync(from, to, { recursive: true });
+  fs.cpSync(from, path.join(siteDir, name), { recursive: true });
+  copied.push(name);
 }
 
-console.log("Merged web/out → site/ (index.html + _next)");
+console.log(
+  `Merged web/out → site/ (index.html + _next${copied.length ? ` + ${copied.join(", ")}` : ""})`,
+);

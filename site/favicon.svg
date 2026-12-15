@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="FreeCAD online">
   <rect width="32" height="32" rx="6" fill="#000"/>
-  <!-- modular F: stem + top + mid -->
-  <rect x="6.4" y="6.4" width="5.4" height="19.2" fill="#fff"/>
-  <rect x="6.4" y="6.4" width="19.2" height="4.2" fill="#fff"/>
-  <rect x="6.4" y="13.9" width="13.8" height="4.2" fill="#fff"/>
+  <rect x="7.040" y="4.800" width="2.987" height="22.400" fill="#fff"/>
+  <rect x="7.040" y="4.800" width="17.920" height="2.688" fill="#fff"/>
+  <rect x="11.520" y="9.131" width="13.440" height="2.688" fill="#fff"/>
+  <rect x="7.040" y="13.461" width="15.680" height="2.688" fill="#fff"/>
+  <rect x="11.520" y="17.792" width="7.467" height="2.688" fill="#fff"/>
+  <rect x="11.520" y="17.792" width="2.987" height="9.408" fill="#fff"/>
 </svg>

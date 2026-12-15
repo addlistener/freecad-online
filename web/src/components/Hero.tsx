@@ -29,7 +29,7 @@ export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
           <div className="flex animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.32s_forwards] flex-col items-stretch gap-3 opacity-0 motion-reduce:opacity-100 motion-reduce:transform-none md:flex-row md:flex-wrap md:items-center md:gap-x-5 md:gap-y-3.5">
             <a
               href="/app"
-              className="inline-flex items-center justify-center gap-2 border border-black bg-black px-[1.15rem] py-3.5 text-base font-medium text-white no-underline transition hover:border-white hover:bg-transparent hover:text-white md:justify-start"
+              className="inline-flex items-center justify-center gap-2 border border-black bg-black px-[1.15rem] py-3.5 text-base font-medium text-white no-underline transition-colors hover:bg-black/60 md:justify-start"
               onClick={onWarmEngine}
               onPointerEnter={onWarmEngine}
               onFocus={onWarmEngine}
@@ -64,11 +64,11 @@ export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/og.png"
+            src="/hero-screenshot.png"
             alt="FreeCAD running in a browser tab"
-            width={1200}
-            height={630}
-            className="block aspect-[1200/630] h-auto w-full object-cover object-top"
+            width={2920}
+            height={1800}
+            className="block aspect-[16/10] h-auto w-full object-cover object-top"
             decoding="async"
             fetchPriority="high"
           />

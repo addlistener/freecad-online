@@ -69,9 +69,12 @@ export function SiteHeader({ onWarmEngine }: Props) {
             aria-hidden="true"
           >
             <rect width="32" height="32" rx="6" fill="#000" />
-            <rect x="6.4" y="6.4" width="5.4" height="19.2" fill="#fff" />
-            <rect x="6.4" y="6.4" width="19.2" height="4.2" fill="#fff" />
-            <rect x="6.4" y="13.9" width="13.8" height="4.2" fill="#fff" />
+            <rect x="7.04" y="4.8" width="2.987" height="22.4" fill="#fff" />
+            <rect x="7.04" y="4.8" width="17.92" height="2.688" fill="#fff" />
+            <rect x="11.52" y="9.131" width="13.44" height="2.688" fill="#fff" />
+            <rect x="7.04" y="13.461" width="15.68" height="2.688" fill="#fff" />
+            <rect x="11.52" y="17.792" width="7.467" height="2.688" fill="#fff" />
+            <rect x="11.52" y="17.792" width="2.987" height="9.408" fill="#fff" />
           </svg>
           <span className="inline-flex items-baseline gap-1.5">
             FreeCAD{" "}
@@ -128,10 +131,8 @@ export function SiteHeader({ onWarmEngine }: Props) {
             <a
               href="/app"
               className={cn(
-                "inline-flex items-center gap-1.5 border border-black bg-black px-3.5 py-2 text-[0.92rem] font-medium text-white no-underline transition-colors hover:bg-transparent hover:text-[var(--color-fg)]",
+                "inline-flex items-center gap-1.5 border border-black bg-black px-3.5 py-2 text-[0.92rem] font-medium text-white no-underline transition-colors hover:bg-black/60",
                 open && "mt-1.5 mb-1 w-full justify-center",
-                !ink &&
-                  "md:hover:border-white md:hover:bg-transparent md:hover:text-white",
               )}
               onClick={() => {
                 setOpen(false);
