@@ -9,20 +9,32 @@
 		file_server
 	}
 
-	@big path /FreeCAD.wasm /FreeCAD.data /gmsh.wasm
+	@big path /FreeCAD.wasm /FreeCAD.data /FreeCAD.data.gz /gmsh.wasm
 	handle @big {
 		root * /Users/jchnxu/hacking/freecad-online/engine
 		file_server
+		header Cache-Control "public, max-age=31536000, immutable"
 	}
+
+	# Pretty editor URL (mirrors site/_redirects).
+	redir /app/ /app 301
+	redir /editor/ /editor 301
+	rewrite /app /freecad-gui.html
+	rewrite /editor /freecad-gui.html
 
 	handle {
 		root * /Users/jchnxu/hacking/freecad-online/site
 		file_server
 	}
 
-	header {
+	# Isolation only for the editor shell (landing can load fonts).
+	@editor path /freecad-gui.html /app /editor
+	header @editor {
 		Cross-Origin-Opener-Policy "same-origin"
 		Cross-Origin-Embedder-Policy "require-corp"
+	}
+
+	header {
 		Cross-Origin-Resource-Policy "cross-origin"
 		X-Content-Type-Options "nosniff"
 	}

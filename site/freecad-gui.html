@@ -1,38 +1,25 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>FreeCAD in your browser - the full CAD app compiled to WebAssembly</title><link rel="icon" href="/icon-192.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>FreeCAD online — editor</title><link rel="icon" href="/icon-192.png">
 <!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
 <!-- Copyright (c) Virtastic -->
-<meta name="description" content="Run FreeCAD in your browser - the real parametric CAD application, with its Qt interface, the OpenCASCADE kernel and Python, compiled to WebAssembly. No install, nothing uploaded.">
-<!-- Canonical: nginx serves this file for the bare root, so / is the only URL that should ever
-     rank. /freecad-gui.html reaches the same page directly and folds into it here. -->
+<!-- Base so /app and /app/ rewrites still resolve FreeCAD.wasm etc. at the site root. -->
+<base href="/">
+<meta name="description" content="FreeCAD online editor — the real parametric CAD application compiled to WebAssembly.">
+<meta name="robots" content="noindex, follow">
+<!-- Marketing / SEO lives on /. This page is the app shell. -->
 <link rel="canonical" href="https://freecad.tyndallai.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Virtastic">
-<meta property="og:title" content="FreeCAD in your browser">
-<meta property="og:description" content="The full parametric CAD app - Qt GUI, OpenCASCADE kernel and Python - compiled to WebAssembly. Runs at freecad.virtastic.app with nothing to install.">
-<meta property="og:url" content="https://freecad.tyndallai.com/">
+<meta property="og:site_name" content="FreeCAD online">
+<meta property="og:title" content="FreeCAD online — editor">
+<meta property="og:description" content="Open the FreeCAD online editor in your browser.">
+<meta property="og:url" content="https://freecad.tyndallai.com/app">
 <meta property="og:image" content="https://freecad.tyndallai.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FreeCAD in your browser - the full parametric CAD app compiled to WebAssembly, at freecad.virtastic.app">
+<meta property="og:image:alt" content="FreeCAD online editor">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FreeCAD in your browser">
-<meta name="twitter:description" content="The full parametric CAD app - Qt GUI, OpenCASCADE kernel and Python - compiled to WebAssembly. Runs at freecad.virtastic.app.">
+<meta name="twitter:title" content="FreeCAD online — editor">
+<meta name="twitter:description" content="Open the FreeCAD online editor in your browser.">
 <meta name="twitter:image" content="https://freecad.tyndallai.com/og.png">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication",
- "name":"FreeCAD in your browser (freecad-web)",
- "url":"https://freecad.tyndallai.com/",
- "description":"FreeCAD, the open-source parametric 3D CAD modeller, compiled to WebAssembly. The real application - its Qt interface, the OpenCASCADE geometry kernel and an embedded Python stack - running in a browser tab with nothing to install and no drawing leaving the machine.",
- "image":"https://freecad.tyndallai.com/og.png",
- "applicationCategory":"DesignApplication",
- "applicationSubCategory":"CAD",
- "operatingSystem":"Web browser (desktop Chrome/Chromium)",
- "browserRequirements":"Requires WebAssembly and SharedArrayBuffer. Desktop Chrome or Chromium.",
- "isAccessibleForFree":true,
- "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},
- "publisher":{"@type":"Organization","name":"Virtastic","url":"https://virtastic.app"},
- "license":"https://www.gnu.org/licenses/lgpl-2.1.html"}
-</script>
 <!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
 <!-- Copyright (c) Virtastic -->
 <!-- Build identity. infra/Dockerfile rewrites the placeholder at image build time with the

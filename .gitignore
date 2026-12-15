@@ -10,3 +10,4 @@ engine/*.data.gz
 freecad-web-*/
 .DS_Store
 site/_nginx.conf.ref
+samples/

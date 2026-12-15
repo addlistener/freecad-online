@@ -1,8 +1,8 @@
 {
-  "name": "FreeCAD-Web",
+  "name": "FreeCAD online",
   "short_name": "FreeCAD",
-  "description": "Full FreeCAD in the browser — modelling, sketching, drawings and FEM, with no install and no server-side compute.",
-  "start_url": "/",
+  "description": "FreeCAD online — modelling, sketching, drawings and FEM in the browser, with no install and no server-side compute.",
+  "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "background_color": "#2b2f36",
