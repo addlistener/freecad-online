@@ -57,35 +57,24 @@ export function SiteHeader({ onWarmEngine }: Props) {
       >
         <a
           href="/"
-          className={cn(
-            "inline-flex shrink-0 items-center gap-2 font-[family-name:var(--font-display)] text-[1.15rem] font-bold tracking-[-0.03em] no-underline transition-colors",
-            "text-[var(--color-fg)]",
-            !ink && "md:text-white",
-          )}
+          className="inline-flex shrink-0 items-center gap-2 font-[family-name:var(--font-display)] text-[1.15rem] font-bold tracking-[-0.03em] text-[var(--color-fg)] no-underline transition-colors"
         >
           <svg
-            className="block size-[1.35rem] shrink-0 rounded-[0.28rem]"
+            className="block size-[1.35rem] shrink-0"
             viewBox="0 0 32 32"
+            fill="currentColor"
             aria-hidden="true"
           >
-            <rect width="32" height="32" rx="6" fill="#000" />
-            <rect x="7.04" y="4.8" width="2.987" height="22.4" fill="#fff" />
-            <rect x="7.04" y="4.8" width="17.92" height="2.688" fill="#fff" />
-            <rect x="11.52" y="9.131" width="13.44" height="2.688" fill="#fff" />
-            <rect x="7.04" y="13.461" width="15.68" height="2.688" fill="#fff" />
-            <rect x="11.52" y="17.792" width="7.467" height="2.688" fill="#fff" />
-            <rect x="11.52" y="17.792" width="2.987" height="9.408" fill="#fff" />
+            <rect x="7.04" y="4.8" width="2.987" height="22.4" />
+            <rect x="7.04" y="4.8" width="17.92" height="2.688" />
+            <rect x="11.52" y="9.131" width="13.44" height="2.688" />
+            <rect x="7.04" y="13.461" width="15.68" height="2.688" />
+            <rect x="11.52" y="17.792" width="7.467" height="2.688" />
+            <rect x="11.52" y="17.792" width="2.987" height="9.408" />
           </svg>
           <span className="inline-flex items-baseline gap-1.5">
             FreeCAD{" "}
-            <span
-              className={cn(
-                "font-medium text-[var(--color-muted)]",
-                !ink && "md:text-white/80",
-              )}
-            >
-              online
-            </span>
+            <span className="font-medium text-[var(--color-muted)]">online</span>
           </span>
         </a>
 
@@ -116,10 +105,8 @@ export function SiteHeader({ onWarmEngine }: Props) {
               <a
                 href={item.href}
                 className={cn(
-                  "block text-[0.95rem] font-medium no-underline transition-colors md:inline",
+                  "block text-[0.95rem] font-medium text-[var(--color-fg)] no-underline transition-colors hover:text-[var(--color-accent)] md:inline",
                   open && "py-3.5",
-                  "text-[var(--color-fg)] hover:text-[var(--color-accent)]",
-                  !ink && !open && "md:text-white md:hover:opacity-85 md:hover:text-white",
                 )}
                 onClick={() => setOpen(false)}
               >

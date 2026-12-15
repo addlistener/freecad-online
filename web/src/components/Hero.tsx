@@ -12,17 +12,17 @@ export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
   return (
     <BackgroundGradientAnimation
       data-hero
-      className="px-0 pb-11 pt-[6.25rem] text-white md:pb-20 md:pt-[clamp(5.5rem,10vw,7rem)]"
+      className="px-0 pb-11 pt-[6.25rem] text-[var(--color-fg)] md:pb-20 md:pt-[clamp(5.5rem,10vw,7rem)]"
     >
       <section
         aria-label="FreeCAD online"
         className="relative mx-auto w-[min(1120px,calc(100%-2*clamp(1.15rem,3.5vw,2rem)))]"
       >
         <div className="mb-7 max-w-[38rem] md:mb-11">
-          <h1 className="mb-3.5 animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.08s_forwards] font-[family-name:var(--font-display)] text-[clamp(2.35rem,10.5vw,3rem)] font-bold leading-[0.95] tracking-[-0.045em] opacity-0 [text-shadow:0_1px_0_rgba(0,0,0,0.08)] motion-reduce:opacity-100 motion-reduce:transform-none md:text-[clamp(2.75rem,8vw,4.75rem)]">
+          <h1 className="mb-3.5 animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.08s_forwards] font-[family-name:var(--font-display)] text-[clamp(2.35rem,10.5vw,3rem)] font-bold leading-[0.95] tracking-[-0.045em] text-[var(--color-fg)] opacity-0 motion-reduce:opacity-100 motion-reduce:transform-none md:text-[clamp(2.75rem,8vw,4.75rem)]">
             FreeCAD online.
           </h1>
-          <p className="mb-6 max-w-[34rem] animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.2s_forwards] text-[1.02rem] leading-[1.45] text-white/92 opacity-0 motion-reduce:opacity-100 motion-reduce:transform-none md:text-[clamp(1.05rem,2.2vw,1.25rem)]">
+          <p className="mb-6 max-w-[34rem] animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.2s_forwards] text-[1.02rem] leading-[1.45] text-[var(--color-muted)] opacity-0 motion-reduce:opacity-100 motion-reduce:transform-none md:text-[clamp(1.05rem,2.2vw,1.25rem)]">
             Run the real FreeCAD in your browser. No install, no account — same
             OpenCASCADE kernel, same workbenches, same Python.
           </p>
@@ -37,12 +37,12 @@ export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
               Launch FreeCAD in your browser
               <span aria-hidden>→</span>
             </a>
-            <p className="m-0 text-center text-[0.88rem] text-white/82 md:text-left">
+            <p className="m-0 text-center text-[0.88rem] text-[var(--color-muted)] md:text-left">
               Desktop Chrome or Edge 137+ · LGPL-2.1+ · free
             </p>
           </div>
           <p
-            className="mt-3.5 min-h-5 animate-[fade_0.6s_ease_0.9s_forwards] font-[family-name:var(--font-mono)] text-[0.78rem] tracking-[0.01em] text-white/78 opacity-0 motion-reduce:opacity-100 data-[status=downloading]:text-[#fff6c8] data-[status=error]:text-[#ffe0e0] data-[status=ready]:text-[#e8ffe8]"
+            className="mt-3.5 min-h-5 animate-[fade_0.6s_ease_0.9s_forwards] font-[family-name:var(--font-mono)] text-[0.78rem] tracking-[0.01em] text-[var(--color-muted)] opacity-0 motion-reduce:opacity-100 data-[status=downloading]:text-[#8a6a00] data-[status=error]:text-[#b42318] data-[status=ready]:text-[#067647]"
             data-status={prefetchStatus || "idle"}
             aria-live="polite"
           >
