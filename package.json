@@ -9,7 +9,7 @@
     "r2:upload": "bash scripts/upload-r2.sh",
     "r2:upload:local": "bash scripts/upload-r2.sh --local",
     "dev:web": "npm run dev --prefix web",
-    "build:web": "node scripts/skip-export-build-traces.mjs && npm run build --prefix web && node scripts/merge-web-out.mjs",
+    "build:web": "node scripts/skip-export-build-traces.mjs && npm run build --prefix web",
     "dev": "wrangler dev",
     "deploy:worker": "npm run build:web && wrangler deploy",
     "deploy": "npm run r2:upload && npm run deploy:worker",

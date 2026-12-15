@@ -10,8 +10,8 @@ declare -A EXPECT=(
   [FreeCAD.data]=307343992
   [gmsh.wasm]=28544766
 )
-# small files still live in site/ (Pages-safe)
-SITE="$ROOT/site"
+# small files live in Next public/ (copied into web/out on build)
+SITE="$ROOT/web/public"
 declare -A SMALL=(
   [FreeCAD.js]=1467418
   [gmsh.js]=93050

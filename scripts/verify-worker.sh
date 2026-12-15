@@ -82,12 +82,13 @@ check "GET /" "$BASE/" \
   "HTTP/.* 200" \
   "content-type:.*text/html"
 
-# Editor isolation
+# Editor isolation (headers from Worker, not Assets _headers)
 check "GET /app" "$BASE/app" \
   "HTTP/.* 200" \
   "content-type:.*text/html" \
   "cross-origin-opener-policy:.*same-origin" \
-  "cross-origin-embedder-policy:.*require-corp"
+  "cross-origin-embedder-policy:.*require-corp" \
+  "x-freecad-via:.*worker"
 
 check_redirect "GET /app/" "$BASE/app/" "/app"
 
@@ -132,9 +133,12 @@ check "GET /gmsh.wasm" "$BASE/gmsh.wasm" \
   "HTTP/.* 200" \
   "content-type:.*application/wasm"
 
-# Small asset still from site/
+# Pthread worker entry: must carry COEP under the isolated /app document.
 check "GET /FreeCAD.js" "$BASE/FreeCAD.js" \
-  "HTTP/.* 200"
+  "HTTP/.* 200" \
+  "cross-origin-embedder-policy:.*require-corp" \
+  "cross-origin-opener-policy:.*same-origin" \
+  "x-freecad-via:.*worker"
 
 check_status "GET /definitely-missing-xyz" "$BASE/definitely-missing-xyz" "404"
 

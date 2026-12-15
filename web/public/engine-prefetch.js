@@ -8,7 +8,7 @@
   // Keep in sync with app.html DATA_URL / WASM_URL (same strings → same Cache keys).
   var WASM_URL = 'FreeCAD.wasm';
   var DATA_URL = 'FreeCAD.data.gz?v=582212a415f6';
-  var JS_URL = 'FreeCAD.js';
+  var JS_URL = 'FreeCAD.js?v=coep1';
 
   var state = {
     status: 'idle', // idle | checking | downloading | ready | error

@@ -6009,11 +6009,17 @@ window.fcRunPy = fcRunPy;
   }
 
   function loadEngine() {
+    // ?v= must ride on FreeCAD.js itself: emscripten pthread workers are
+    // `new Worker(document.currentScript.src)`, so a stale immutable disk
+    // cache of bare /FreeCAD.js (pre-COEP headers) permanently blocks boot
+    // with ERR_BLOCKED_BY_RESPONSE / "1 left". Bump when response headers change.
+    var bust = 'coep1';
     ['FreeCAD.js', 'qtloader.js'].reduce(function (chain, src) {
       return chain.then(function () {
         return new Promise(function (ok, no) {
           var s = document.createElement('script');
-          s.src = src; s.onload = ok; s.onerror = function () { no(new Error(src)); };
+          s.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'v=' + bust;
+          s.onload = ok; s.onerror = function () { no(new Error(src)); };
           document.head.appendChild(s);
         });
       });

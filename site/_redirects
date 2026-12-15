@@ -1,3 +1,0 @@
-# Single editor URL: /app (from app.html).
-# Trailing slash → bare path so emscripten's PACKAGE_PATH stays at site root.
-/app/  /app  301

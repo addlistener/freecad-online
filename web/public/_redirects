@@ -1,0 +1,2 @@
+# Redirects live in src/worker.js (run_worker_first = true).
+# /app/ → /app 301 is handled there.

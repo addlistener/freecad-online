@@ -1,0 +1,3 @@
+# Headers and redirects are applied in src/worker.js (run_worker_first = true).
+# Assets _headers are NOT applied to Worker-built responses — keep this file as
+# a pointer only so nobody reintroduces logic here.

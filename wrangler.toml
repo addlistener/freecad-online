@@ -12,16 +12,13 @@ pattern = "www.freecad.online/*"
 zone_name = "freecad.online"
 
 [assets]
-directory = "./site"
+# Next static export output (web/public → web/out on build).
+directory = "./web/out"
 binding = "ASSETS"
 not_found_handling = "404-page"
-# Engine blobs live in R2; everything else is served from site/ (+ _headers/_redirects).
-run_worker_first = [
-  "/FreeCAD.wasm",
-  "/FreeCAD.data",
-  "/FreeCAD.data.gz",
-  "/gmsh.wasm",
-]
+# Every request hits src/worker.js first (redirects, R2, response headers).
+# web/public/_headers and _redirects are documentation only.
+run_worker_first = true
 
 [[r2_buckets]]
 binding = "ENGINE"

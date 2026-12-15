@@ -1,8 +1,13 @@
 /**
  * freecad-online Worker
  *
- * Serves oversized engine blobs from R2 on the same origin so COEP stays happy.
- * Everything else is static assets under site/ (Workers Assets + _headers/_redirects).
+ * Single place for request logic:
+ *   1. redirects (/app/ → /app)
+ *   2. R2 engine blobs (FreeCAD.wasm / .data.gz / gmsh.wasm) with COOP/COEP + gzip
+ *   3. everything else via ASSETS, with response headers applied here
+ *
+ * run_worker_first = true, so web/public/_headers and _redirects are NOT the
+ * source of truth (Assets _headers do not apply to Worker-built responses).
  *
  * Virtastic nginx serves FreeCAD.data.gz with Content-Encoding: gzip so the
  * browser transparently inflates to the package size FreeCAD.js expects.
@@ -25,6 +30,16 @@ const TYPES = {
   "gmsh.wasm": "application/wasm",
 };
 
+/** JS (and wasm) that must load under a COEP:require-corp document — including
+ *  emscripten pthread workers (`new Worker(FreeCAD.js)`). Missing COEP →
+ *  ERR_BLOCKED_BY_RESPONSE and boot stuck on "1 left". */
+const ISOLATED_SCRIPTS = new Set([
+  "FreeCAD.js",
+  "gmsh.js",
+  "ccx.js",
+  "ccx.wasm",
+]);
+
 /**
  * @param {Request} request
  * @param {{ ENGINE: R2Bucket, ASSETS: Fetcher }} env
@@ -32,7 +47,13 @@ const TYPES = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const name = url.pathname.replace(/^\//, "");
+    const path = url.pathname;
+    const name = path.replace(/^\//, "");
+
+    // Trailing slash on the editor URL breaks emscripten's PACKAGE_PATH.
+    if (path === "/app/") {
+      return Response.redirect(new URL("/app", url).toString(), 301);
+    }
 
     if (R2_KEYS.has(name)) {
       if (request.method !== "GET" && request.method !== "HEAD") {
@@ -49,11 +70,69 @@ export default {
       );
     }
 
-    // Fallback for non-asset / non-R2 paths (selective run_worker_first should
-    // keep most traffic on Assets; this covers misrouted requests).
-    return env.ASSETS.fetch(request);
+    const asset = await env.ASSETS.fetch(request);
+    return withSiteHeaders(path, name, asset);
   },
 };
+
+/**
+ * Apply response headers for static assets. Landing (/) stays free of COEP
+ * so fonts/embeds work; the editor shell and its worker-entry scripts get
+ * full cross-origin isolation.
+ *
+ * @param {string} path
+ * @param {string} name
+ * @param {Response} asset
+ */
+function withSiteHeaders(path, name, asset) {
+  const headers = new Headers(asset.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("X-Freecad-Via", "worker");
+
+  if (path === "/app" || path === "/app.html") {
+    setIsolation(headers);
+  }
+
+  if (path.endsWith(".wasm") || ISOLATED_SCRIPTS.has(name)) {
+    if (path.endsWith(".wasm")) {
+      headers.set("Content-Type", "application/wasm");
+    }
+    headers.set(
+      "Cache-Control",
+      "public, max-age=31536000, immutable",
+    );
+    setIsolation(headers);
+  }
+
+  if (name === "FreeCAD.data" || name === "FreeCAD.data.gz") {
+    headers.set("Content-Type", "application/octet-stream");
+    headers.set(
+      "Cache-Control",
+      name === "FreeCAD.data.gz"
+        ? "public, max-age=31536000, immutable, no-transform"
+        : "public, max-age=31536000, immutable",
+    );
+    headers.set("Cross-Origin-Resource-Policy", "cross-origin");
+    if (name === "FreeCAD.data.gz") {
+      headers.set("Content-Encoding", "gzip");
+      headers.set("Vary", "Accept-Encoding");
+    }
+  }
+
+  return new Response(asset.body, {
+    status: asset.status,
+    statusText: asset.statusText,
+    headers,
+  });
+}
+
+/** @param {Headers} headers */
+function setIsolation(headers) {
+  headers.set("Cross-Origin-Opener-Policy", "same-origin");
+  headers.set("Cross-Origin-Embedder-Policy", "require-corp");
+  headers.set("Cross-Origin-Resource-Policy", "cross-origin");
+}
 
 /**
  * @param {string | null} header
@@ -100,15 +179,13 @@ async function serveEngine(bucket, name, headOnly, rangeHeader) {
     return new Response(`missing engine asset: ${name}`, { status: 404 });
   }
 
-  const total = obj.size;
   // For ranged reads, R2 reports the full object size on .size and the
   // returned body is only the slice — Content-Length must be the slice.
-  let contentLength = total;
+  let contentLength = obj.size;
   let status = 200;
   const headers = engineHeaders(name, obj, contentLength);
 
   if (range && typeof obj.size === "number") {
-    // obj.range may be set by R2; fall back to request range.
     const offset = obj.range?.offset ?? range.offset;
     const length =
       obj.range?.length ??
@@ -140,12 +217,11 @@ function engineHeaders(name, obj, contentLength) {
     "Cache-Control",
     "public, max-age=31536000, immutable, no-transform",
   );
-  headers.set("Cross-Origin-Opener-Policy", "same-origin");
-  headers.set("Cross-Origin-Embedder-Policy", "require-corp");
-  headers.set("Cross-Origin-Resource-Policy", "cross-origin");
+  setIsolation(headers);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Accept-Ranges", "bytes");
   headers.set("X-Freecad-Engine", "worker-r2");
+  headers.set("X-Freecad-Via", "worker");
   if (obj.etag) headers.set("ETag", obj.etag);
 
   if (name === "FreeCAD.data.gz") {
