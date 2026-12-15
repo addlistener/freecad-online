@@ -66,8 +66,8 @@ export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
           <img
             src="/hero-screenshot.png"
             alt="FreeCAD running in a browser tab"
-            width={2920}
-            height={1800}
+            width={1440}
+            height={900}
             className="block aspect-[16/10] h-auto w-full object-cover object-top"
             decoding="async"
             fetchPriority="high"
