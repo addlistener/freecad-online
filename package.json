@@ -7,8 +7,11 @@
     "pull-assets": "bash scripts/pull-assets.sh",
     "r2:create": "wrangler r2 bucket create freecad-online-engine",
     "r2:upload": "bash scripts/upload-r2.sh",
-    "deploy:pages": "wrangler pages deploy site --project-name=freecad-online --branch=main --commit-dirty=true",
-    "deploy": "npm run r2:upload && npm run deploy:pages"
+    "dev:web": "npm run dev --prefix web",
+    "build:web": "npm run build --prefix web && node scripts/merge-web-out.mjs",
+    "deploy:pages": "npm run build:web && wrangler pages deploy site --project-name=freecad-online --branch=main --commit-dirty=true",
+    "deploy": "npm run r2:upload && npm run deploy:pages",
+    "serve": "caddy run --config Caddyfile.local"
   },
   "devDependencies": {
     "playwright-core": "^1.66.0",

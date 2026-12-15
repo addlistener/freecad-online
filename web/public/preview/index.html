@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hero preview — screenshot + browser frame (not live yet)</title>
+    <style>
+      :root {
+        --bg: #0e0e0e;
+        --panel: #161616;
+        --text: #f2f2f2;
+        --muted: #9a9a9a;
+        --line: #2a2a2a;
+        --accent: #ffb800;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+        background: radial-gradient(120% 80% at 50% 0%, #1a1410 0%, var(--bg) 55%);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      header {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 1rem;
+      }
+      header h1 {
+        margin: 0 0 0.4rem;
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.45;
+        max-width: 46rem;
+      }
+      .note {
+        margin-top: 0.85rem;
+        padding: 0.7rem 0.85rem;
+        border: 1px solid #3a2f1a;
+        background: #1a160e;
+        color: #f0d9a0;
+        font-size: 0.9rem;
+        border-radius: 8px;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1.25rem 3rem;
+        display: grid;
+        gap: 2rem;
+      }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1rem 1rem 1.15rem;
+      }
+      .sec-head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 0.85rem;
+      }
+      .sec-head h2 {
+        margin: 0;
+        font-size: 1rem;
+      }
+      .sec-head span {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .picks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-bottom: 0.9rem;
+      }
+      .picks button {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: #111;
+        color: var(--text);
+        border-radius: 999px;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .picks button[aria-pressed="true"] {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* A) Magic UI–style Safari frame (dark) */
+      .safari {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1203 / 753;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+        background: #262626;
+      }
+      .safari-chrome {
+        height: 52px;
+        display: grid;
+        grid-template-columns: 84px 1fr 84px;
+        align-items: center;
+        padding: 0 14px;
+        background: #262626;
+        border-bottom: 1px solid #333;
+      }
+      .dots { display: flex; gap: 8px; }
+      .dots i {
+        width: 12px; height: 12px; border-radius: 50%;
+        background: #404040; display: block;
+      }
+      .url {
+        height: 30px;
+        border-radius: 8px;
+        background: #404040;
+        color: #a3a3a3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font: 12px/1 Arial, sans-serif;
+        padding: 0 12px;
+        min-width: 0;
+      }
+      .url span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .safari-screen {
+        position: absolute;
+        inset: 52px 1px 1px;
+        border-radius: 0 0 11px 11px;
+        overflow: hidden;
+        background: #000;
+      }
+      .safari-screen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+
+      /* B) Chrome-style with traffic lights (closer to current hero) */
+      .chrome {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #2a2a2a;
+        background: #111;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      }
+      .chrome-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: #1a1a1a;
+        border-bottom: 1px solid #2a2a2a;
+        font: 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: #bdbdbd;
+      }
+      .chrome-bar .tl { display: flex; gap: 7px; }
+      .chrome-bar .tl i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+      .tl .r { background: #ff5f57; }
+      .tl .y { background: #febc2e; }
+      .tl .g { background: #28c840; }
+      .chrome-bar .addr {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .chrome img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+        background: #000;
+      }
+
+      .raw {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.75rem;
+      }
+      .raw figure {
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        background: #111;
+      }
+      .raw img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+      }
+      .raw figcaption {
+        padding: 0.55rem 0.7rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Hero 素材预览（未替换首页）</h1>
+      <p>
+        组件候选：<strong>Magic UI Safari</strong>（已落到
+        <code>web/src/components/ui/safari.tsx</code>）。
+        截图来自 Virtastic freecad-web 官方 README 实机截图（2920×1800），不是现在的
+        <code>og.png</code> 营销拼图。
+      </p>
+      <p class="note">
+        首页还没动。你先挑：① 哪种浏览器框 ② 哪张截图。确认后我再换上去。
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <div class="sec-head">
+          <h2>A · Magic UI Safari（暗色）</h2>
+          <span>推荐默认 · shadcn add @magicui/safari</span>
+        </div>
+        <div class="picks" id="picks-a" role="group" aria-label="Safari 预览用图"></div>
+        <div class="safari" data-frame="safari">
+          <div class="safari-chrome" aria-hidden="true">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="url">
+              <svg width="12" height="14" viewBox="0 0 12 14" fill="#A3A3A3" aria-hidden="true"><path d="M6 0C4.3 0 3 1.4 3 3.2V4H2.2C1.5 4 1 4.5 1 5.2v6.6C1 12.5 1.5 13 2.2 13h7.6c.7 0 1.2-.5 1.2-1.2V5.2C11 4.5 10.5 4 9.8 4H9V3.2C9 1.4 7.7 0 6 0zm0 1.2c1 0 1.8.8 1.8 2V4H4.2V3.2c0-1.2.8-2 1.8-2z"/></svg>
+              <span data-url>freecad.online/app</span>
+            </div>
+            <div></div>
+          </div>
+          <div class="safari-screen">
+            <img data-shot alt="FreeCAD running in the browser" />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>B · Chrome / traffic-light 框</h2>
+          <span>更接近现在首页已有的三点样式</span>
+        </div>
+        <div class="picks" id="picks-b" role="group" aria-label="Chrome 预览用图"></div>
+        <div class="chrome" data-frame="chrome">
+          <div class="chrome-bar" aria-hidden="true">
+            <div class="tl"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+            <div class="addr" data-url>freecad.online / app — WebAssembly build 1.1.3</div>
+          </div>
+          <img data-shot alt="FreeCAD running in the browser" />
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>原始截图候选</h2>
+          <span>来源：github.com/Virtastic/freecad-web/docs/images</span>
+        </div>
+        <div class="raw">
+          <figure>
+            <img src="./project-42mb.png" alt="42MB 3D printer assembly" />
+            <figcaption>project-42mb.png · 推荐 hero</figcaption>
+          </figure>
+          <figure>
+            <img src="./assembly.png" alt="Assembly example" />
+            <figcaption>assembly.png</figcaption>
+          </figure>
+          <figure>
+            <img src="./partdesign.png" alt="PartDesign example" />
+            <figcaption>partdesign.png</figcaption>
+          </figure>
+          <figure>
+            <img src="./engineblock.png" alt="Engine block" />
+            <figcaption>engineblock.png</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const shots = [
+        { id: "project-42mb", src: "./project-42mb.png", label: "3D printer assembly" },
+        { id: "assembly", src: "./assembly.png", label: "Assembly" },
+        { id: "partdesign", src: "./partdesign.png", label: "PartDesign" },
+        { id: "engineblock", src: "./engineblock.png", label: "Engine block" },
+      ];
+
+      function wire(groupId, frameSel) {
+        const group = document.getElementById(groupId);
+        const frame = document.querySelector(frameSel);
+        const img = frame.querySelector("[data-shot]");
+        shots.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = s.label;
+          b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+          b.addEventListener("click", () => {
+            group.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+            b.setAttribute("aria-pressed", "true");
+            img.src = s.src;
+          });
+          group.appendChild(b);
+        });
+        img.src = shots[0].src;
+      }
+
+      wire("picks-a", '[data-frame="safari"]');
+      wire("picks-b", '[data-frame="chrome"]');
+    </script>
+  </body>
+</html>

@@ -11,3 +11,8 @@ freecad-web-*/
 .DS_Store
 site/_nginx.conf.ref
 samples/
+web/.next/
+web/out/
+web/*.tsbuildinfo
+web/fc-*.png
+tmp/

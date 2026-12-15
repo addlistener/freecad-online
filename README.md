@@ -8,9 +8,17 @@ Static FreeCAD-in-browser (Virtastic [freecad-web](https://github.com/Virtastic/
 
 | Path | Role |
 |---|---|
-| `site/` | Pages output (HTML/JS/small wasm ≤25 MiB) + `_headers` (COOP/COEP) |
+| `web/` | Next.js landing (TS + Tailwind v4), `output: "export"` |
+| `site/` | Pages output (landing build + editor shell + small wasm ≤25 MiB) + `_headers` |
 | `engine/` | Large blobs → R2 (`FreeCAD.wasm`, `FreeCAD.data`, `gmsh.wasm`) |
 | `functions/[[path]].js` | Same-origin proxy from R2 for those three files |
+
+## Landing
+
+```bash
+npm run dev:web             # next dev on :3000
+npm run build:web           # next build → merge into site/
+```
 
 ## Deploy
 
@@ -18,7 +26,7 @@ Static FreeCAD-in-browser (Virtastic [freecad-web](https://github.com/Virtastic/
 npm run login               # browser OAuth once
 npm run pull-assets         # download release assets
 npm run r2:create           # once
-npm run deploy              # R2 upload + Pages deploy
+npm run deploy              # R2 upload + build:web + Pages deploy
 ```
 
 Live: https://freecad.online  
