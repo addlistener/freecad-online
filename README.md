@@ -21,13 +21,13 @@ npm run r2:create           # once
 npm run deploy              # R2 upload + Pages deploy
 ```
 
-Live shell (without engine blobs until R2 upload finishes):
-https://freecad-online.pages.dev
+Live: https://freecad.online  
+Pages fallback: https://freecad-online.pages.dev
 
 ### Custom domain (dashboard — wrangler 无 CLI)
 
 1. Cloudflare Dashboard → **Workers & Pages** → **freecad-online** → **Custom domains**
-2. Add `freecad.tyndallai.com` (later `freecad.online`)
-3. If an old Tunnel CNAME still owns that hostname, delete it in **DNS** first, then re-add / let Pages create `CNAME → freecad-online.pages.dev`
+2. Add `freecad.online` / `www.freecad.online`
+3. Let Pages create `CNAME → freecad-online.pages.dev` (or fix DNS first if another record owns the hostname)
 
 Chrome / Edge 137+ required (JSPI).
