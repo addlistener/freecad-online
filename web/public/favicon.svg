@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="FreeCAD online">
   <rect width="32" height="32" rx="6" fill="#fff"/>
-  <rect x="7.040" y="4.800" width="2.987" height="22.400" fill="#000"/>
-  <rect x="7.040" y="4.800" width="17.920" height="2.688" fill="#000"/>
-  <rect x="11.520" y="9.131" width="13.440" height="2.688" fill="#000"/>
-  <rect x="7.040" y="13.461" width="15.680" height="2.688" fill="#000"/>
-  <rect x="11.520" y="17.792" width="7.467" height="2.688" fill="#000"/>
-  <rect x="11.520" y="17.792" width="2.987" height="9.408" fill="#000"/>
+  <rect x="7" y="4" width="3" height="24" fill="#000"/>
+  <rect x="7" y="4" width="18" height="3" fill="#000"/>
+  <rect x="12" y="9" width="13" height="3" fill="#000"/>
+  <rect x="7" y="14" width="16" height="3" fill="#000"/>
+  <rect x="12" y="19" width="7" height="3" fill="#000"/>
+  <rect x="12" y="19" width="3" height="9" fill="#000"/>
 </svg>
