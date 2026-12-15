@@ -13,6 +13,12 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-wrap gap-x-[1.15rem] gap-y-2.5">
           <a
+            href="mailto:support@freecad.online"
+            className="text-[var(--color-muted)] underline hover:text-[var(--color-fg)]"
+          >
+            support@freecad.online
+          </a>
+          <a
             href="/legal.html"
             className="text-[var(--color-muted)] underline hover:text-[var(--color-fg)]"
           >
