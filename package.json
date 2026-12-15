@@ -1,16 +1,19 @@
 {
   "name": "freecad-online",
   "private": true,
-  "description": "FreeCAD WASM on Cloudflare Pages + R2",
+  "description": "FreeCAD WASM on Cloudflare Workers (Assets + R2)",
   "scripts": {
     "login": "wrangler login",
     "pull-assets": "bash scripts/pull-assets.sh",
     "r2:create": "wrangler r2 bucket create freecad-online-engine",
     "r2:upload": "bash scripts/upload-r2.sh",
+    "r2:upload:local": "bash scripts/upload-r2.sh --local",
     "dev:web": "npm run dev --prefix web",
     "build:web": "node scripts/skip-export-build-traces.mjs && npm run build --prefix web && node scripts/merge-web-out.mjs",
-    "deploy:pages": "npm run build:web && wrangler pages deploy site --project-name=freecad-online --branch=main --commit-dirty=true",
-    "deploy": "npm run r2:upload && npm run deploy:pages",
+    "dev": "wrangler dev",
+    "deploy:worker": "npm run build:web && wrangler deploy",
+    "deploy": "npm run r2:upload && npm run deploy:worker",
+    "verify": "bash scripts/verify-worker.sh",
     "serve": "caddy run --config Caddyfile.local"
   },
   "devDependencies": {

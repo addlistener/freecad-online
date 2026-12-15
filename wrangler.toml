@@ -1,7 +1,31 @@
 name = "freecad-online"
+main = "src/worker.js"
 compatibility_date = "2025-11-01"
-pages_build_output_dir = "site"
+workers_dev = true
 
+# Prefer Worker over the legacy Pages custom domain on the same zone.
+[[routes]]
+pattern = "freecad.online/*"
+zone_name = "freecad.online"
+
+[[routes]]
+pattern = "www.freecad.online/*"
+zone_name = "freecad.online"
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+# Only R2 engine paths need the Worker; landing/editor/_headers/_redirects stay asset-first.
+not_found_handling = "404-page"
+run_worker_first = [
+  "/FreeCAD.wasm",
+  "/FreeCAD.data",
+  "/FreeCAD.data.gz",
+  "/gmsh.wasm",
+]
+
+# Production R2. For local `wrangler dev`, seed with:
+#   npm run r2:upload:local
 [[r2_buckets]]
 binding = "ENGINE"
 bucket_name = "freecad-online-engine"
