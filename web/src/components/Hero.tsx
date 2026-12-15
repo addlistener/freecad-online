@@ -1,6 +1,6 @@
 "use client";
 
-import { BackgroundGradientAnimation } from "~/components/BackgroundGradientAnimation";
+import { BgMagicGrid } from "~/components/bg/BgMagicGrid";
 
 type Props = {
   prefetchLabel?: string;
@@ -10,7 +10,7 @@ type Props = {
 
 export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
   return (
-    <BackgroundGradientAnimation
+    <BgMagicGrid
       data-hero
       className="px-0 pb-11 pt-[6.25rem] text-[var(--color-fg)] md:pb-20 md:pt-[clamp(5.5rem,10vw,7rem)]"
     >
@@ -74,6 +74,6 @@ export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
           />
         </div>
       </section>
-    </BackgroundGradientAnimation>
+    </BgMagicGrid>
   );
 }
