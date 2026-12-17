@@ -1,6 +1,7 @@
 "use client";
 
 import { BgMagicGrid } from "~/components/bg/BgMagicGrid";
+import { useScopedI18n } from "~/locales";
 
 type Props = {
   prefetchLabel?: string;
@@ -9,22 +10,23 @@ type Props = {
 };
 
 export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
+  const t = useScopedI18n("hero");
+
   return (
     <BgMagicGrid
       data-hero
       className="px-0 pb-11 pt-[6.25rem] text-[var(--color-fg)] md:pb-20 md:pt-[clamp(5.5rem,10vw,7rem)]"
     >
       <section
-        aria-label="FreeCAD online"
+        aria-label={t("ariaLabel")}
         className="relative mx-auto w-[min(1120px,calc(100%-2*clamp(1.15rem,3.5vw,2rem)))]"
       >
         <div className="mb-7 max-w-[38rem] md:mb-11">
           <h1 className="mb-3.5 animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.08s_forwards] font-[family-name:var(--font-display)] text-[clamp(2.35rem,10.5vw,3rem)] font-bold leading-[0.95] tracking-[-0.045em] text-[var(--color-fg)] opacity-0 [text-shadow:1.5px_1.5px_0_rgba(0,0,0,0.3)] motion-reduce:opacity-100 motion-reduce:transform-none md:text-[clamp(2.75rem,8vw,4.75rem)]">
-            FreeCAD online.
+            {t("title")}
           </h1>
           <p className="mb-6 max-w-[34rem] animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.2s_forwards] text-[1.02rem] leading-[1.45] text-[var(--color-muted)] opacity-0 motion-reduce:opacity-100 motion-reduce:transform-none md:text-[clamp(1.05rem,2.2vw,1.25rem)]">
-            Run the real FreeCAD in your browser. No install, no account — same
-            OpenCASCADE kernel, same workbenches, same Python.
+            {t("subtitle")}
           </p>
           <div className="flex animate-[rise_0.85s_cubic-bezier(0.22,1,0.36,1)_0.32s_forwards] flex-col items-stretch gap-3 opacity-0 motion-reduce:opacity-100 motion-reduce:transform-none md:flex-row md:flex-wrap md:items-center md:gap-x-5 md:gap-y-3.5">
             <a
@@ -34,11 +36,11 @@ export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
               onPointerEnter={onWarmEngine}
               onFocus={onWarmEngine}
             >
-              Launch FreeCAD in your browser
+              {t("cta")}
               <span aria-hidden>→</span>
             </a>
             <p className="m-0 text-center text-[0.88rem] text-[var(--color-muted)] md:text-left">
-              Desktop Chrome or Edge 137+ · LGPL-2.1+ · free
+              {t("meta")}
             </p>
           </div>
           <p
@@ -58,14 +60,12 @@ export function Hero({ prefetchLabel, prefetchStatus, onWarmEngine }: Props) {
             <span className="size-2.5 rounded-full bg-[#ff5f57]" />
             <span className="size-2.5 rounded-full bg-[#febc2e]" />
             <span className="size-2.5 rounded-full bg-[#28c840]" />
-            <span className="truncate">
-              freecad.online / app — WebAssembly build 1.1.3
-            </span>
+            <span className="truncate">{t("windowChrome")}</span>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/hero-screenshot.png"
-            alt="FreeCAD running in a browser tab"
+            alt={t("screenshotAlt")}
             width={1440}
             height={900}
             className="block aspect-[16/10] h-auto w-full object-cover object-top"

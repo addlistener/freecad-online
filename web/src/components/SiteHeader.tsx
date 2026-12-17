@@ -1,22 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PathLocaleSwitcher } from "~/components/PathLocaleSwitcher";
+import {
+  buildLocalizedPath,
+  useCurrentLocale,
+  useScopedI18n,
+} from "~/locales";
 import { cn } from "~/lib/utils";
-
-const NAV = [
-  { href: "#how", label: "How" },
-  { href: "#limits", label: "Limits" },
-  { href: "#compare", label: "Compare" },
-  { href: "#faq", label: "FAQ" },
-] as const;
 
 type Props = {
   onWarmEngine?: () => void;
 };
 
 export function SiteHeader({ onWarmEngine }: Props) {
+  const t = useScopedI18n("nav");
+  const brand = useScopedI18n("brand");
+  const locale = useCurrentLocale();
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
+
+  const NAV = [
+    { href: "#how", label: t("how") },
+    { href: "#limits", label: t("limits") },
+    { href: "#compare", label: t("compare") },
+    { href: "#faq", label: t("faq") },
+  ] as const;
 
   useEffect(() => {
     const hero = document.querySelector<HTMLElement>("[data-hero]");
@@ -39,6 +48,7 @@ export function SiteHeader({ onWarmEngine }: Props) {
   }, []);
 
   const ink = solid || open;
+  const homeHref = buildLocalizedPath(locale, "/");
 
   return (
     <header
@@ -53,10 +63,10 @@ export function SiteHeader({ onWarmEngine }: Props) {
     >
       <nav
         className="mx-auto flex min-h-16 w-[min(1120px,calc(100%-2*clamp(1.15rem,3.5vw,2rem)))] items-center gap-4"
-        aria-label="Primary"
+        aria-label={t("ariaPrimary")}
       >
         <a
-          href="/"
+          href={homeHref}
           className="inline-flex shrink-0 items-center gap-2 font-[family-name:var(--font-display)] text-[1.15rem] font-bold tracking-[-0.03em] text-[var(--color-fg)] no-underline transition-colors"
         >
           <svg
@@ -73,20 +83,25 @@ export function SiteHeader({ onWarmEngine }: Props) {
             <rect x="11.52" y="17.792" width="2.987" height="9.408" />
           </svg>
           <span className="inline-flex items-baseline gap-1.5">
-            FreeCAD{" "}
-            <span className="font-medium text-[var(--color-muted)]">online</span>
+            {brand("name")}{" "}
+            <span className="font-medium text-[var(--color-muted)]">
+              {brand("online")}
+            </span>
           </span>
         </a>
 
-        <button
-          type="button"
-          className="ml-auto inline-flex items-center border border-[var(--color-fg)] px-2.5 py-1.5 text-[0.9rem] font-medium text-[var(--color-fg)] md:hidden"
-          aria-expanded={open}
-          aria-controls="nav-links"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
+        <div className="ml-auto flex items-center gap-2 md:hidden">
+          <PathLocaleSwitcher ink />
+          <button
+            type="button"
+            className="inline-flex items-center border border-[var(--color-fg)] px-2.5 py-1.5 text-[0.9rem] font-medium text-[var(--color-fg)]"
+            aria-expanded={open}
+            aria-controls="nav-links"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? t("close") : t("menu")}
+          </button>
+        </div>
 
         <ul
           id="nav-links"
@@ -114,6 +129,14 @@ export function SiteHeader({ onWarmEngine }: Props) {
               </a>
             </li>
           ))}
+          <li
+            className={cn(
+              "hidden md:list-item",
+              open && "hidden",
+            )}
+          >
+            <PathLocaleSwitcher ink={ink} />
+          </li>
           <li className={cn(open && "w-full border-t border-[var(--color-line)]")}>
             <a
               href="/app"
@@ -128,7 +151,7 @@ export function SiteHeader({ onWarmEngine }: Props) {
               onPointerEnter={onWarmEngine}
               onFocus={onWarmEngine}
             >
-              Launch →
+              {t("launch")}
             </a>
           </li>
         </ul>

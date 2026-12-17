@@ -5,43 +5,108 @@ import { LandingBody } from "~/components/LandingBody";
 import { SiteFooter } from "~/components/SiteFooter";
 import { SiteHeader } from "~/components/SiteHeader";
 import { useEnginePrefetch } from "~/hooks/useEnginePrefetch";
+import { absoluteUrl } from "~/lib/site";
+import {
+  allLocaleStrList,
+  buildLocalizedPath,
+  hrefLangForLocale,
+  useCurrentLocale,
+  useScopedI18n,
+} from "~/locales";
 
-const SITE = "https://freecad.online";
-const TITLE = "FreeCAD Online: Run FreeCAD in a Browser (No Install, 2026)";
-const DESC =
-  "FreeCAD has no official online version. Here is how to run the real FreeCAD in your browser — what works, what breaks, and when the desktop app is still the better choice.";
+export { getStaticPropsLocale as getStaticProps } from "~/locales";
 
 export default function HomePage() {
   const { status, label, warm } = useEnginePrefetch();
+  const seo = useScopedI18n("seo");
+  const faq = useScopedI18n("faq");
+  const schema = useScopedI18n("schema");
+  const locale = useCurrentLocale();
+  const canonical = absoluteUrl(buildLocalizedPath(locale, "/"));
+
+  const softwareLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: seo("siteName"),
+    alternateName: ["FreeCAD Online", "freecad-web"],
+    url: canonical,
+    description: schema("softwareDescription"),
+    image: absoluteUrl("/og.png"),
+    applicationCategory: "DesignApplication",
+    applicationSubCategory: "CAD",
+    operatingSystem: "Web browser (desktop Chrome or Edge 137+)",
+    browserRequirements:
+      "Requires WebAssembly and JSPI. Desktop Chrome or Edge 137+.",
+    softwareVersion: "1.1.3",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+    license: "https://www.gnu.org/licenses/lgpl-2.1.html",
+    inLanguage: hrefLangForLocale(locale),
+  };
+
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: hrefLangForLocale(locale),
+    mainEntity: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({
+      "@type": "Question",
+      name: faq(`q${n}`),
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq(`a${n}`),
+      },
+    })),
+  };
 
   return (
     <>
       <Head>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESC} />
-        <link rel="canonical" href={`${SITE}/`} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="FreeCAD online" />
-        <meta property="og:title" content={TITLE} />
-        <meta
-          property="og:description"
-          content="FreeCAD has no official online version. Run the real FreeCAD in your browser — what works, what breaks, and when desktop is better."
+        <title>{seo("title")}</title>
+        <meta name="description" content={seo("description")} />
+        <link rel="canonical" href={canonical} />
+        {allLocaleStrList.map((item) => (
+          <link
+            key={item}
+            rel="alternate"
+            hrefLang={hrefLangForLocale(item)}
+            href={absoluteUrl(buildLocalizedPath(item, "/"))}
+          />
+        ))}
+        <link
+          rel="alternate"
+          hrefLang="x-default"
+          href={absoluteUrl("/")}
         />
-        <meta property="og:url" content={`${SITE}/`} />
-        <meta property="og:image" content={`${SITE}/og.png`} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={seo("siteName")} />
+        <meta property="og:title" content={seo("title")} />
+        <meta property="og:description" content={seo("ogDescription")} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content={hrefLangForLocale(locale).replace("-", "_")} />
+        <meta property="og:image" content={absoluteUrl("/og.png")} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta
-          property="og:image:alt"
-          content="FreeCAD online — run FreeCAD in your browser with no install"
-        />
+        <meta property="og:image:alt" content={seo("ogImageAlt")} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={TITLE} />
+        <meta name="twitter:title" content={seo("title")} />
         <meta
           name="twitter:description"
-          content="FreeCAD has no official online version. Run the real app in your browser — no install."
+          content={seo("twitterDescription")}
         />
-        <meta name="twitter:image" content={`${SITE}/og.png`} />
+        <meta name="twitter:image" content={absoluteUrl("/og.png")} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        />
       </Head>
 
       <Script src="/engine-prefetch.js" strategy="afterInteractive" />
